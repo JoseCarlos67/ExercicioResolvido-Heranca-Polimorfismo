@@ -13,6 +13,20 @@ public class Main {
     public static void main(String[] args) {
         Locale.setDefault(Locale.US);
 
+        ByteArrayInputStream fakeInput = autofillingOfData();
+        System.setIn(fakeInput);
+
+        Scanner scanner = new Scanner(System.in);
+
+        List<Employee> listOfEmployees = new ArrayList<>();
+        registerEmployee(listOfEmployees, scanner);
+
+        displayEmployeesPay(listOfEmployees);
+
+        scanner.close();
+    }
+
+    private static ByteArrayInputStream autofillingOfData() {
         String fakeInputString = """
                 3
                 n
@@ -29,17 +43,7 @@ public class Main {
                 60
                 20.00
                 """;
-        ByteArrayInputStream fakeInput = new ByteArrayInputStream(fakeInputString.getBytes());
-        System.setIn(fakeInput);
-
-        Scanner scanner = new Scanner(System.in);
-
-        List<Employee> listOfEmployees = new ArrayList<>();
-        registerEmployee(listOfEmployees, scanner);
-
-        displayEmployeesPay(listOfEmployees);
-
-        scanner.close();
+        return new ByteArrayInputStream(fakeInputString.getBytes());
     }
 
     private static void registerEmployee(List<Employee> listOfEmployees, Scanner scanner) {
@@ -74,7 +78,7 @@ public class Main {
     }
 
     private static void displayEmployeesPay(List<Employee> listOfEmployees) {
-        System.out.println("\nPAYMENTS:");
+        System.out.println("\n\nPAYMENTS:");
 
         for (Employee employee : listOfEmployees) {
             System.out.println(employee.getName() + " - $ " + String.format("%.2f", employee.payment()));
